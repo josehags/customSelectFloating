@@ -1,0 +1,26 @@
+<template>
+  <div class="custom-select-container">
+    <div class={wrapperClass}>
+      <select id={inputId} name={name} class="outlined-select" disabled={disabled} onfocus={handleFocus}
+        onblur={handleBlur} onchange={handleChange}>
+        <template for:each={options} for:item="option">
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        </template>
+      </select>
+      <span class={labelClass}>
+        <span class="label-text">
+          {label}
+        </span>
+      </span>
+      <!-- Ícone de seta para select -->
+      <div class="select-arrow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16">
+          <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M6 9l6 6 6-6"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+</template>
